@@ -23,8 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const href = this.getAttribute('href');
 
             if (href && href.startsWith('#')) {
-                e.preventDefault();
-                e.stopImmediatePropagation();
+                e.preventDefault();                
 
                 const targetElement = document.querySelector(href);
                 
