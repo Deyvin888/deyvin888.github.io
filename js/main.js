@@ -1,19 +1,24 @@
 const btn = document.querySelector('#backToTop');
 
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 200) {
-    btn.classList.remove('hidden');
-  } else {
-    btn.classList.add('hidden');
-  }
-});
+function toggleBackToTop() {
+    if (window.scrollY > 200) {
+        btn.classList.remove('hidden');
+    } else {
+        btn.classList.add('hidden');
+    }
+}
+
+window.addEventListener('scroll', toggleBackToTop);
 
 btn.addEventListener('click', () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 });
+
+// Check visibility immediately on page load
+toggleBackToTop();
 
 document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelectorAll('nav a');
