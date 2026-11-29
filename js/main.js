@@ -105,9 +105,3 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
-
-Scrollbar.init(document.body, {
-  damping: 0.07, // Controls momentum speed (lower = smoother/slower)
-  renderByPixels: true,
-  alwaysShowTracks: false
-});
