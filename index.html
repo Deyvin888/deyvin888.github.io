@@ -28,15 +28,16 @@
     <body class="mesh-background">
         <div id="home-page"></div>
         <nav class="nav-bar">
-        <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+            <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
 
-        <a href="#home-page" class="nav-brand">Deyvin Teterko</a>
+            <a href="#home-page" class="nav-brand">Deyvin Teterko</a>
 
-        <div class="nav-menu" id="nav-menu">
+            <div class="nav-menu" id="nav-menu">
+
             <div class="nav-group">
                 <a href="#aboutme">About me</a>
                 <a href="#projects">Projects</a>
@@ -47,15 +48,16 @@
 
             <div class="nav-actions">
                 <a href="#contact" class="nav-cta">Contact</a>
-            
-                <div class="theme-switch-wrapper">
-                    <span class="theme-text">Toggle Theme</span>
-                    <label class="theme-toggle" aria-label="Toggle Dark Mode">
-                        <input type="checkbox" id="theme-switch">
-                        <span class="toggle-track"></span>
-                    </label>
-                </div>
+
+                <!-- Help button -->
+                <a href="help.html"
+                    class="nav-help-button"
+                    aria-label="Open help page"
+                    title="Help">
+                     ?
+                </a>
             </div>
+
         </div>
     </nav>
         
@@ -217,30 +219,20 @@
 
         <script src="js/main.js"></script>
         <script>
-            const themeSwitch = document.getElementById('theme-switch');
-    
-            // checks local storage for saved preference
+            // Retrieve saved theme preference
             const currentTheme = localStorage.getItem('theme');
-    
-            // checks system settings
-            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-            // applys the correct theme on load
+            // Check system preference
+            const systemPrefersDark = window.matchMedia(
+                '(prefers-color-scheme: dark)'
+            ).matches;
+
+            // Apply theme
             if (currentTheme === 'dark' || (!currentTheme && systemPrefersDark)) {
                 document.documentElement.setAttribute('data-theme', 'dark');
-                themeSwitch.checked = true;
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
             }
-
-            // listens for the toggle switch click
-            themeSwitch.addEventListener('change', function(e) {
-                if (e.target.checked) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                    localStorage.setItem('theme', 'light');
-                }
-            });
         </script>
     </body>
 </html>

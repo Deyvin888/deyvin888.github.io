@@ -748,3 +748,124 @@ input:checked + .toggle-track:before {
       align-self: center;
     }
   }
+
+
+
+/* ==== Contour Personal BUTTON ===== /*
+
+/* Light theme */
+:root {
+    --help-button-bg: rgba(255, 255, 255, 0.72);
+    --help-button-border: rgba(0, 0, 0, 0.14);
+    --help-button-ink: #343a40;
+    --help-contour: rgba(0, 0, 0, 0.13);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --help-button-bg: rgba(28, 28, 30, 0.82);
+    --help-button-border: rgba(255, 255, 255, 0.18);
+    --help-button-ink: #f5f5f7;
+    --help-contour: rgba(255, 255, 255, 0.16);
+}
+
+/* Main button */
+.nav-help-button {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    flex: 0 0 2.25rem;
+
+    width: 2.25rem;
+    height: 2.25rem;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    border: 1px solid var(--help-button-border);
+    border-radius: 11px;
+
+    background-color: var(--help-button-bg);
+
+    /* Topographic contour pattern */
+    background-image:
+        radial-gradient(
+            ellipse 24px 17px at 25% 28%,
+            transparent 90%,
+            var(--help-contour) 93%,
+            transparent 97%
+        ),
+        radial-gradient(
+            ellipse 31px 23px at 72% 68%,
+            transparent 90%,
+            var(--help-contour) 93%,
+            transparent 97%
+        ),
+        radial-gradient(
+            ellipse 17px 27px at 82% 12%,
+            transparent 90%,
+            var(--help-contour) 94%,
+            transparent 98%
+        );
+
+    color: var(--help-button-ink);
+
+    font-family: "DM Sans", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+
+    text-decoration: none;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.nav-help-button:hover {
+    transform: translateY(-1px);
+
+    border-color: var(--hero-primary);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+/* Keyboard accessibility */
+.nav-help-button:focus-visible {
+    outline: 2px solid var(--hero-primary);
+    outline-offset: 3px;
+}
+
+/* mobile nav adjustments */
+
+@media (max-width: 768px) {
+
+    .nav-actions {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: auto;
+        gap: 0.8rem;
+    }
+
+    .nav-cta {
+        width: auto;
+    }
+
+}
+
+/* blank page */
+
+.blank-page {
+    min-height: 100vh;
+    background-color: var(--bg-main);
+}
+
