@@ -81,6 +81,13 @@ section:nth-child(odd) {
   margin-bottom: 8px;
 }
 
+/* Back to top visibility */
+#backToTop {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
 #backToTop:not(.hidden) {
     opacity: 1;
     visibility: visible;
